@@ -32,7 +32,8 @@ LIMITS = [
     "CLEAR describes this window under this lab's rules. It says nothing about uptime, capacity or a cause.",
     "The report trusts its input. It cannot tell a measured zero from a gap that somebody filled with zero.",
 ]
-COLUMNS = ("id", "kind", "expected", "observed", "down", "incidents", "state", "intervals", "resets", "gaps", "delta")
+COLUMNS = ("id", "kind", "expected", "observed", "down", "incidents", "state", "intervals", "resets", "gaps", "delta",
+           "high_samples", "throttling")
 
 
 class Refused(Exception):
@@ -85,9 +86,15 @@ def tables(result):
         # A wrong answer can have any shape, so it is shown as it came.
         return ["Output: `%s`" % json.dumps(report, sort_keys=True)]
     lines = ["Decision: %s." % report["decision"], "",
-             "| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |",
+             "| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |",
              "|" + "---|" * len(COLUMNS)]
-    return lines + ["| " + " | ".join("unknown" if row[key] is None else str(row[key]) for key in COLUMNS) + " |"
+
+    def display(row, key):
+        if row[key] is None:
+            return "n/a" if key == "throttling" else "unknown"
+        return str(row[key])
+
+    return lines + ["| " + " | ".join(display(row, key) for key in COLUMNS) + " |"
                     for row in report["sources"]]
 
 

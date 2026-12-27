@@ -89,26 +89,30 @@
           "down": 1,
           "expected": 6,
           "gaps": 2,
+          "high_samples": 4,
           "id": "C01",
           "incidents": 1,
           "intervals": 2,
           "kind": "CONTAINER",
           "observed": 5,
           "resets": 1,
-          "state": "PRESSURE"
+          "state": "PRESSURE",
+          "throttling": "THROTTLED"
         },
         {
           "delta": 4,
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 5,
           "kind": "LINUX",
           "observed": 6,
           "resets": 0,
-          "state": "IDLE"
+          "state": "IDLE",
+          "throttling": null
         }
       ]
     },
@@ -169,13 +173,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 5,
           "kind": "LINUX",
           "observed": 6,
           "resets": 0,
-          "state": "IDLE"
+          "state": "IDLE",
+          "throttling": null
         }
       ]
     },
@@ -236,13 +242,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 5,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "UNKNOWN"
+          "state": "UNKNOWN",
+          "throttling": null
         }
       ]
     },
@@ -303,13 +311,15 @@
           "down": 2,
           "expected": 6,
           "gaps": 3,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 2,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "UNKNOWN"
+          "state": "UNKNOWN",
+          "throttling": null
         }
       ]
     },
@@ -370,13 +380,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 5,
           "kind": "LINUX",
           "observed": 6,
           "resets": 0,
-          "state": "IDLE"
+          "state": "IDLE",
+          "throttling": null
         }
       ]
     },
@@ -437,13 +449,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 2,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 3,
           "kind": "LINUX",
           "observed": 6,
           "resets": 0,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": null
         }
       ]
     },
@@ -487,25 +501,27 @@
       "version": 1
     },
     "output": {
-      "decision": "INCOMPLETE",
+      "decision": "THROTTLED",
       "sources": [
         {
           "delta": 15,
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 0,
           "id": "C01",
           "incidents": 0,
           "intervals": 2,
           "kind": "CONTAINER",
           "observed": 4,
           "resets": 1,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": "THROTTLED"
         }
       ]
     },
     "title": "A counter that drops",
-    "why": "The counter fell from 510 to 4. That pair adds nothing to the delta, and the report gives no cause."
+    "why": "The drop from 510 to 4 adds nothing to the delta. The next pair rises from 4 to 9, so the last interval shows throttling."
   },
   {
     "check": "PASS",
@@ -551,13 +567,15 @@
           "down": 0,
           "expected": 4,
           "gaps": 3,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 0,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": null
         }
       ]
     },
@@ -618,13 +636,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 2,
           "id": "C01",
           "incidents": 0,
           "intervals": 5,
           "kind": "CONTAINER",
           "observed": 6,
           "resets": 0,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": "NO_INCREASE"
         }
       ]
     },
@@ -685,13 +705,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 3,
           "id": "C01",
           "incidents": 1,
           "intervals": 5,
           "kind": "CONTAINER",
           "observed": 6,
           "resets": 0,
-          "state": "PRESSURE"
+          "state": "PRESSURE",
+          "throttling": "THROTTLED"
         }
       ]
     },
@@ -752,13 +774,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 3,
           "id": "C01",
           "incidents": 1,
           "intervals": 5,
           "kind": "CONTAINER",
           "observed": 6,
           "resets": 0,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": "NO_INCREASE"
         }
       ]
     },
@@ -829,13 +853,15 @@
           "down": 0,
           "expected": 8,
           "gaps": 0,
+          "high_samples": 7,
           "id": "C01",
           "incidents": 2,
           "intervals": 7,
           "kind": "CONTAINER",
           "observed": 8,
           "resets": 0,
-          "state": "PRESSURE"
+          "state": "PRESSURE",
+          "throttling": "NO_INCREASE"
         }
       ]
     },
@@ -896,13 +922,15 @@
           "down": 0,
           "expected": 6,
           "gaps": 0,
+          "high_samples": 4,
           "id": "C01",
           "incidents": 0,
           "intervals": 5,
           "kind": "CONTAINER",
           "observed": 5,
           "resets": 0,
-          "state": "UNKNOWN"
+          "state": "UNKNOWN",
+          "throttling": "NO_INCREASE"
         }
       ]
     },
@@ -963,13 +991,15 @@
           "down": 2,
           "expected": 6,
           "gaps": 3,
+          "high_samples": 3,
           "id": "L01",
           "incidents": 1,
           "intervals": 2,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "PRESSURE"
+          "state": "PRESSURE",
+          "throttling": null
         }
       ]
     },
@@ -1020,18 +1050,20 @@
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 3,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": null
         }
       ]
     },
     "title": "A large counter change alone",
-    "why": "The counter rose by four billion while the CPU stayed low. A counter alone never raises an alarm here."
+    "why": "The Linux disk counter rose by four billion. Disk operations say nothing about CPU throttling."
   },
   {
     "check": "PASS",
@@ -1155,52 +1187,60 @@
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 3,
           "id": "C01",
           "incidents": 1,
           "intervals": 3,
           "kind": "CONTAINER",
           "observed": 4,
           "resets": 0,
-          "state": "PRESSURE"
+          "state": "PRESSURE",
+          "throttling": "THROTTLED"
         },
         {
           "delta": 0,
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 0,
           "id": "C02",
           "incidents": 0,
           "intervals": 3,
           "kind": "CONTAINER",
           "observed": 2,
           "resets": 0,
-          "state": "UNKNOWN"
+          "state": "UNKNOWN",
+          "throttling": "NO_INCREASE"
         },
         {
           "delta": 1,
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L01",
           "incidents": 0,
           "intervals": 2,
           "kind": "LINUX",
           "observed": 4,
           "resets": 1,
-          "state": "NORMAL"
+          "state": "NORMAL",
+          "throttling": null
         },
         {
           "delta": 0,
           "down": 0,
           "expected": 4,
           "gaps": 0,
+          "high_samples": 0,
           "id": "L02",
           "incidents": 0,
           "intervals": 3,
           "kind": "LINUX",
           "observed": 4,
           "resets": 0,
-          "state": "IDLE"
+          "state": "IDLE",
+          "throttling": null
         }
       ]
     },
@@ -1259,5 +1299,203 @@
     },
     "title": "Text that is not complete JSON",
     "why": "The document stops in the middle."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "interrupted-highs",
+    "input": {
+      "slots": 12,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 89
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 89
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 89
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 99
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 89
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 12,
+          "gaps": 0,
+          "high_samples": 8,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 11,
+          "kind": "LINUX",
+          "observed": 12,
+          "resets": 0,
+          "state": "NORMAL",
+          "throttling": null
+        }
+      ]
+    },
+    "title": "Eight high samples without an incident",
+    "why": "Each dip to 89 breaks the run. Eight of twelve readings still reach 90 percent or more."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "throttled",
+    "input": {
+      "slots": 12,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 5000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 10000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 15000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 20000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 25000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 30000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 35000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 40000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 45000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 50000,
+              "cpu": 60
+            },
+            {
+              "collector": "UP",
+              "counter": 55000,
+              "cpu": 60
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "THROTTLED",
+      "sources": [
+        {
+          "delta": 55000,
+          "down": 0,
+          "expected": 12,
+          "gaps": 0,
+          "high_samples": 0,
+          "id": "C01",
+          "incidents": 0,
+          "intervals": 11,
+          "kind": "CONTAINER",
+          "observed": 12,
+          "resets": 0,
+          "state": "NORMAL",
+          "throttling": "THROTTLED"
+        }
+      ]
+    },
+    "title": "Throttling at 60 percent of the CPU limit",
+    "why": "Eleven intervals add 5000 synthetic events each. The last interval shows throttling even though CPU use stays at 60 percent."
   }
 ]

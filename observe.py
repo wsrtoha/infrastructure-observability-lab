@@ -8,7 +8,7 @@ environment. Only the functions below the "command" line read or write a stream.
 
 Every sample and threshold belongs to an invented lab. The program observes no live system.
 
-Exit: 0 the decision is CLEAR, 1 PRESSURE or INCOMPLETE, 2 bad arguments or an invalid document, 3 a failed stream,
+Exit: 0 the decision is CLEAR, 1 PRESSURE, THROTTLED or INCOMPLETE, 2 bad arguments or an invalid document, 3 a failed stream,
 130 interrupted.
 """
 import sys
@@ -22,7 +22,7 @@ except KeyboardInterrupt:
     # Ctrl-C can arrive while these load, before main() is there to handle it.
     sys.exit(130)
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_BYTES = 16384
 MAX_DEPTH = 6
 MIN_SLOTS = 4
@@ -177,10 +177,22 @@ def read_counter(values):
     return {"intervals": len(differences), "resets": resets, "gaps": gaps, "delta": delta}
 
 
+def throttling(kind, counters):
+    """Classify only the final one-minute interval. Linux counters measure disk operations."""
+    if kind != "CONTAINER":
+        return None
+    before, after = counters[-2:]
+    if before is None or after is None or after < before:
+        return "UNKNOWN"
+    return "THROTTLED" if after > before else "NO_INCREASE"
+
+
 def decide(rows):
-    """PRESSURE outranks INCOMPLETE. Only a fully covered window without resets is CLEAR."""
+    """PRESSURE outranks THROTTLED, and THROTTLED outranks INCOMPLETE. The rows keep every signal."""
     if any(row["state"] == "PRESSURE" for row in rows):
         return "PRESSURE"
+    if any(row["throttling"] == "THROTTLED" for row in rows):
+        return "THROTTLED"
     if any(row["state"] == "UNKNOWN" or row["resets"] or row["gaps"] for row in rows):
         return "INCOMPLETE"
     return "CLEAR"
@@ -192,6 +204,7 @@ def analyze(document):
     for source in sorted(document["sources"], key=lambda source: source["id"]):
         samples = source["samples"]
         cpu = [sample["cpu"] for sample in samples]
+        counters = [sample["counter"] for sample in samples]
         incidents, state = read_cpu(cpu)
         row = {
             "id": source["id"],
@@ -199,10 +212,12 @@ def analyze(document):
             "expected": document["slots"],
             "observed": sum(value is not None for value in cpu),
             "down": sum(sample["collector"] == "DOWN" for sample in samples),
+            "high_samples": sum(value is not None and value >= HIGH_CPU for value in cpu),
+            "throttling": throttling(source["kind"], counters),
             "incidents": incidents,
             "state": state,
         }
-        row.update(read_counter([sample["counter"] for sample in samples]))
+        row.update(read_counter(counters))
         rows.append(row)
     return {"decision": decide(rows), "sources": rows}
 

@@ -31,7 +31,11 @@ class Windows(unittest.TestCase):
             found = {key: got["sources"][0][key] for key in expected}
             self.assertEqual(found, expected, values)
             self.assertEqual(found["intervals"] + found["resets"] + found["gaps"], 5)
-            self.assertEqual(got["decision"], "CLEAR" if len(amounts) == 5 else "INCOMPLETE")
+            last = kinds[-1]
+            signal = "UNKNOWN" if type(last) is str else "THROTTLED" if last else "NO_INCREASE"
+            self.assertEqual(got["sources"][0]["throttling"], signal)
+            decision = "CLEAR" if len(amounts) == 5 else "INCOMPLETE"
+            self.assertEqual(got["decision"], "THROTTLED" if signal == "THROTTLED" else decision)
             unknown += found["delta"] is None
             count += 1
         self.assertEqual(count, 4096)

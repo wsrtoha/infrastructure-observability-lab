@@ -34,10 +34,12 @@ diff -u demo/results/summary.md demo-results/summary.md
 | two-incidents | two runs in one window | 1 |
 | gap-breaks-run | a missing reading breaks a run | 1 |
 | pressure-after-outage | an earlier outage does not hide pressure | 1 |
-| busy-counter | a large counter change alone raises no alarm | 0 |
+| busy-counter | disk activity alone raises no CPU alarm | 0 |
 | mixed-sources | four findings side by side, all rows kept | 1 |
 | outage-with-reading | a stopped collector cannot report a value | 2 |
 | malformed | text that stops in the middle | 2 |
+| interrupted-highs | eight high readings with no three in a row | 0 |
+| throttled | a rising container counter at 60 percent CPU | 1 |
 
 Inputs, explanations and expected answers are literal values in `demo/scenarios.json`. The runner never works out an expected answer.
 

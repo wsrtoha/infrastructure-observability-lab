@@ -32,6 +32,7 @@ class Windows(unittest.TestCase):
             incidents, state = expected(list(values))
             self.assertEqual(got["sources"], [{
                 "id": "L01", "kind": "LINUX", "expected": 6, "observed": 6 - values.count(None), "down": 0,
+                "high_samples": values.count(90) + values.count(100), "throttling": None,
                 "incidents": incidents, "state": state, "intervals": 5, "resets": 0, "gaps": 0, "delta": 0}], values)
             self.assertEqual(got["decision"], {"PRESSURE": "PRESSURE", "UNKNOWN": "INCOMPLETE"}.get(state, "CLEAR"))
             states.add((incidents, state))

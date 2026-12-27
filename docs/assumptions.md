@@ -11,6 +11,7 @@ The thresholds are invented for this lab. They come from no product, standard or
 ## Assumptions about the window
 
 - Samples are one minute apart and all sources cover the same minutes.
+- Percentages use total logical CPU capacity for a host and the configured CPU limit for a container. Without a known limit the container CPU reading is missing.
 - A reading belongs to its minute. The program cannot see a delayed or repeated sample.
 - `collector` tells the truth about the collector. A collector that is UP and sends stale values looks healthy.
 - Sources are independent. The input does not say which container runs on which host.

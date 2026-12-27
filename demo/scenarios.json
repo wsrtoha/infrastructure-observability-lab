@@ -96,7 +96,9 @@
      "intervals": 2,
      "resets": 1,
      "gaps": 2,
-     "delta": 11
+     "delta": 11,
+     "high_samples": 4,
+     "throttling": "THROTTLED"
     },
     {
      "id": "L01",
@@ -109,7 +111,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 4
+     "delta": 4,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -175,7 +179,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -241,7 +247,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -307,7 +315,9 @@
      "intervals": 2,
      "resets": 0,
      "gaps": 3,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -373,7 +383,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -439,7 +451,9 @@
      "intervals": 3,
      "resets": 0,
      "gaps": 2,
-     "delta": 3
+     "delta": 3,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -447,7 +461,7 @@
  {
   "id": "counter-reset",
   "title": "A counter that drops",
-  "why": "The counter fell from 510 to 4. That pair adds nothing to the delta, and the report gives no cause.",
+  "why": "The drop from 510 to 4 adds nothing to the delta. The next pair rises from 4 to 9, so the last interval shows throttling.",
   "input": {
    "version": 1,
    "slots": 4,
@@ -482,7 +496,7 @@
   },
   "expect_exit": 1,
   "expect": {
-   "decision": "INCOMPLETE",
+   "decision": "THROTTLED",
    "sources": [
     {
      "id": "C01",
@@ -495,7 +509,9 @@
      "intervals": 2,
      "resets": 1,
      "gaps": 0,
-     "delta": 15
+     "delta": 15,
+     "high_samples": 0,
+     "throttling": "THROTTLED"
     }
    ]
   }
@@ -551,7 +567,9 @@
      "intervals": 0,
      "resets": 0,
      "gaps": 3,
-     "delta": null
+     "delta": null,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -617,7 +635,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 2,
+     "throttling": "NO_INCREASE"
     }
    ]
   }
@@ -683,7 +703,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 31
+     "delta": 31,
+     "high_samples": 3,
+     "throttling": "THROTTLED"
     }
    ]
   }
@@ -749,7 +771,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 13
+     "delta": 13,
+     "high_samples": 3,
+     "throttling": "NO_INCREASE"
     }
    ]
   }
@@ -825,7 +849,9 @@
      "intervals": 7,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 7,
+     "throttling": "NO_INCREASE"
     }
    ]
   }
@@ -891,7 +917,9 @@
      "intervals": 5,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 4,
+     "throttling": "NO_INCREASE"
     }
    ]
   }
@@ -957,7 +985,9 @@
      "intervals": 2,
      "resets": 0,
      "gaps": 3,
-     "delta": 3
+     "delta": 3,
+     "high_samples": 3,
+     "throttling": null
     }
    ]
   }
@@ -965,7 +995,7 @@
  {
   "id": "busy-counter",
   "title": "A large counter change alone",
-  "why": "The counter rose by four billion while the CPU stayed low. A counter alone never raises an alarm here.",
+  "why": "The Linux disk counter rose by four billion. Disk operations say nothing about CPU throttling.",
   "input": {
    "version": 1,
    "slots": 4,
@@ -1013,7 +1043,9 @@
      "intervals": 3,
      "resets": 0,
      "gaps": 0,
-     "delta": 4000000000
+     "delta": 4000000000,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -1147,7 +1179,9 @@
      "intervals": 3,
      "resets": 0,
      "gaps": 0,
-     "delta": 6
+     "delta": 6,
+     "high_samples": 3,
+     "throttling": "THROTTLED"
     },
     {
      "id": "C02",
@@ -1160,7 +1194,9 @@
      "intervals": 3,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": "NO_INCREASE"
     },
     {
      "id": "L01",
@@ -1173,7 +1209,9 @@
      "intervals": 2,
      "resets": 1,
      "gaps": 0,
-     "delta": 1
+     "delta": 1,
+     "high_samples": 0,
+     "throttling": null
     },
     {
      "id": "L02",
@@ -1186,7 +1224,9 @@
      "intervals": 3,
      "resets": 0,
      "gaps": 0,
-     "delta": 0
+     "delta": 0,
+     "high_samples": 0,
+     "throttling": null
     }
    ]
   }
@@ -1240,6 +1280,202 @@
   "expect_exit": 2,
   "expect": {
    "error": "INVALID"
+  }
+ },
+ {
+  "id": "interrupted-highs",
+  "title": "Eight high samples without an incident",
+  "why": "Each dip to 89 breaks the run. Eight of twelve readings still reach 90 percent or more.",
+  "input": {
+   "version": 1,
+   "slots": 12,
+   "sources": [
+    {
+     "id": "L01",
+     "kind": "LINUX",
+     "samples": [
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 89,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 89,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 89,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 99,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 89,
+       "counter": 0
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 0,
+  "expect": {
+   "decision": "CLEAR",
+   "sources": [
+    {
+     "id": "L01",
+     "kind": "LINUX",
+     "expected": 12,
+     "observed": 12,
+     "down": 0,
+     "incidents": 0,
+     "high_samples": 8,
+     "state": "NORMAL",
+     "intervals": 11,
+     "resets": 0,
+     "gaps": 0,
+     "delta": 0,
+     "throttling": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "throttled",
+  "title": "Throttling at 60 percent of the CPU limit",
+  "why": "Eleven intervals add 5000 synthetic events each. The last interval shows throttling even though CPU use stays at 60 percent.",
+  "input": {
+   "version": 1,
+   "slots": 12,
+   "sources": [
+    {
+     "id": "C01",
+     "kind": "CONTAINER",
+     "samples": [
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 0
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 5000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 10000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 15000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 20000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 25000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 30000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 35000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 40000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 45000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 50000
+      },
+      {
+       "collector": "UP",
+       "cpu": 60,
+       "counter": 55000
+      }
+     ]
+    }
+   ]
+  },
+  "expect_exit": 1,
+  "expect": {
+   "decision": "THROTTLED",
+   "sources": [
+    {
+     "id": "C01",
+     "kind": "CONTAINER",
+     "expected": 12,
+     "observed": 12,
+     "down": 0,
+     "incidents": 0,
+     "high_samples": 0,
+     "state": "NORMAL",
+     "intervals": 11,
+     "resets": 0,
+     "gaps": 0,
+     "delta": 55000,
+     "throttling": "THROTTLED"
+    }
+   ]
   }
  }
 ]

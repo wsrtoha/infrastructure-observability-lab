@@ -1,5 +1,13 @@
 # Review history
 
+## v0.2.0 report changes
+
+A second AI provider wrote this version. In v0.1.0 a rising throttling counter never affected the decision. Now a rise between the last two samples of a container gives the decision THROTTLED, unless a source is under PRESSURE. Each row also counts its high CPU samples. The `counter-reset` demonstration changed from INCOMPLETE to THROTTLED for this reason.
+
+The AI that built v0.1.0 reviewed the change with a separate model of the new fields and the decision and found no mismatch on 80,000 random windows.
+
+The input stays at version 1. The acceptance cases retain their original bytes. The tests combine their expected rows with the new fields in `tests/oracle/report-fields-v0.2.json` and compare the full serialized responses. New scenarios cover the changes in behavior.
+
 ## v0.1.0 author checks
 
 These are checks by the author side. None is a second-party review.

@@ -2,11 +2,15 @@
 import hashlib
 import json
 import unittest
+import zlib
 
 from support import ROOT, run_cli
 
-ORACLE = ROOT / "tests" / "oracle" / "acceptance-oracle-v1.0.json"
 SHA256 = "ac5d394318e545fc4059e558366538d83030a0e3b9c941be7f1c12d6753eb162"
+ORACLE = ROOT / "tests" / "oracle" / "acceptance-oracle-v1.0.json"
+# Only the new row fields live in the supplement, in the original output order.
+EXTRA = ORACLE.with_name("report-fields-v0.2.json")
+FIELDS = ('high_samples', 'throttling')
 
 
 def matches(case, answer):
@@ -16,6 +20,18 @@ def matches(case, answer):
 class Oracle(unittest.TestCase):
     def setUp(self):
         self.cases = json.loads(ORACLE.read_bytes())["cases"]
+        data = EXTRA.read_bytes()
+        self.assertEqual(zlib.crc32(data), 16327700)
+        fields = json.loads(data)
+        for case in self.cases:
+            if case["exit"] == 2:
+                continue
+            expected = json.loads(case["stdout"])
+            for row, values in zip(expected["sources"], fields.pop(case["id"]), strict=True):
+                self.assertTrue(row.keys().isdisjoint(FIELDS))
+                row.update(zip(FIELDS, values, strict=True))
+            case["stdout"] = json.dumps(expected, sort_keys=True, separators=(",", ":")) + "\n"
+        self.assertEqual(fields, {})
 
     def test_the_oracle_is_the_frozen_file(self):
         self.assertEqual(hashlib.sha256(ORACLE.read_bytes()).hexdigest(), SHA256)

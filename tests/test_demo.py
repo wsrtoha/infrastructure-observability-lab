@@ -55,9 +55,9 @@ class Results(Workspace):
             "quiet-host-busy-container", "all-zero", "cpu-missing", "collector-outage", "outage-filled-with-zeros",
             "counter-gap", "counter-reset", "unknown-delta", "short-burst", "pressure", "recovery", "two-incidents",
             "gap-breaks-run", "pressure-after-outage", "busy-counter", "mixed-sources", "outage-with-reading",
-            "malformed"])
+            "malformed", "interrupted-highs", "throttled"])
         reports = [s["expect"] for s in scenarios.values() if "sources" in s["expect"]]
-        self.assertEqual({r["decision"] for r in reports}, {"CLEAR", "INCOMPLETE", "PRESSURE"})
+        self.assertEqual({r["decision"] for r in reports}, {"CLEAR", "INCOMPLETE", "PRESSURE", "THROTTLED"})
         self.assertEqual({row["state"] for r in reports for row in r["sources"]},
                          {"IDLE", "NORMAL", "UNKNOWN", "PRESSURE"})
         for scenario in scenarios.values():
@@ -74,9 +74,9 @@ class Results(Workspace):
     def test_the_summary_shows_the_decision_and_every_row(self):
         scenarios = {s["id"]: s for s in demo.load_scenarios()}
         text = demo.summary([demo.run_scenario(scenarios[name]) for name in ("quiet-host-busy-container", "unknown-delta")])
-        for line in ("Decision: PRESSURE.", "| C01 | CONTAINER | 6 | 5 | 1 | 1 | PRESSURE | 2 | 1 | 2 | 11 |",
-                     "| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 4 |",
-                     "| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 0 | 0 | 3 | unknown |"):
+        for line in ("Decision: PRESSURE.", "| C01 | CONTAINER | 6 | 5 | 1 | 1 | PRESSURE | 2 | 1 | 2 | 11 | 4 | THROTTLED |",
+                     "| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 4 | 0 | n/a |",
+                     "| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 0 | 0 | 3 | unknown | 0 | n/a |"):
             self.assertIn(line + "\n", text)
 
     def test_a_wrong_answer_fails_and_exits_1(self):

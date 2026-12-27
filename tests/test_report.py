@@ -17,11 +17,14 @@ FINDINGS = {
     "gap": ("10 20 30 20", "- 6 7 8", (4, 4, 0, 0, "NORMAL", 2, 0, 1, 2), "INCOMPLETE"),
 }
 KEYS = ("expected", "observed", "down", "incidents", "state", "intervals", "resets", "gaps", "delta")
-RANK = ("CLEAR", "INCOMPLETE", "PRESSURE")
+RANK = ("CLEAR", "INCOMPLETE", "THROTTLED", "PRESSURE")
 
 
 def expected_row(name, finding):
-    return dict(zip(KEYS, FINDINGS[finding][2]), id=name, kind="LINUX" if name[0] == "L" else "CONTAINER")
+    host = name.startswith("L")
+    signal = "NO_INCREASE" if finding == "idle" else "THROTTLED"
+    return dict(zip(KEYS, FINDINGS[finding][2]), id=name, kind="LINUX" if host else "CONTAINER",
+                high_samples=3 if finding == "pressure" else 0, throttling=None if host else signal)
 
 
 class Report(unittest.TestCase):
@@ -29,7 +32,8 @@ class Report(unittest.TestCase):
         count = 0
         for linux, container in itertools.product(FINDINGS, repeat=2):
             pair = [source(*FINDINGS[linux][:2], name="L01"), source(*FINDINGS[container][:2], name="C01")]
-            decision = max((FINDINGS[linux][3], FINDINGS[container][3]), key=RANK.index)
+            status = {"idle": "CLEAR", "pressure": "PRESSURE"}.get(container, "THROTTLED")
+            decision = max((FINDINGS[linux][3], status), key=RANK.index)
             for order in (pair, pair[::-1]):
                 self.assertEqual(report(window(*order)), {
                     "decision": decision, "sources": [expected_row("C01", container), expected_row("L01", linux)]})
@@ -57,7 +61,7 @@ class Report(unittest.TestCase):
     def test_the_report_has_exactly_the_specified_fields(self):
         got = report(window())
         self.assertEqual(set(got), {"decision", "sources"})
-        self.assertEqual(set(got["sources"][0]), {"id", "kind", *KEYS})
+        self.assertEqual(set(got["sources"][0]), {"id", "kind", "high_samples", "throttling", *KEYS})
 
     def test_order_of_sources_and_keys_does_not_change_the_bytes_or_the_input(self):
         pick = random.Random(5)

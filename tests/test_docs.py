@@ -67,6 +67,7 @@ class Documents(unittest.TestCase):
                 "| either reading is missing | `gaps` | nothing |", "| the later reading is lower | `resets` | nothing |",
                 "| the later reading is equal or higher | `intervals` | the difference |",
                 "| PRESSURE | any source is in state PRESSURE | 1 |",
+                "| THROTTLED | otherwise, any container shows THROTTLED in the last interval | 1 |",
                 "| INCOMPLETE | otherwise, any source is UNKNOWN or has a reset or a gap | 1 |", "| CLEAR | otherwise | 0 |",
                 "| `version` | 1 |",
                 "| `slots` | %d to %d, the number of one-minute samples |" % (observe.MIN_SLOTS, observe.MAX_SLOTS),
@@ -75,7 +76,7 @@ class Documents(unittest.TestCase):
                 "| source `kind` | `LINUX` or `CONTAINER` |", "| source `samples` | exactly `slots` objects, oldest first |",
                 "| sample `collector` | `UP` or `DOWN` |", "| sample `cpu` | 0 to 100, or `null` |",
                 "| sample `counter` | 0 to %d, or `null` |" % observe.MAX_COUNTER,
-                "| 0 | the report, with CLEAR |", "| 1 | the report, with PRESSURE or INCOMPLETE |",
+                "| 0 | the report, with CLEAR |", "| 1 | the report, with PRESSURE, THROTTLED or INCOMPLETE |",
                 '| 2 | `{"error":"INVALID"}`, or `{"error":"USAGE"}` if any argument was given |',
                 '| 3 | `{"error":"IO_ERROR"}` if standard input failed. If standard output failed, do not rely on any output |',
                 "| 130 | interrupted by Ctrl-C. Do not rely on any output |"):
@@ -85,6 +86,8 @@ class Documents(unittest.TestCase):
         # The numbers were checked by hand or by another test. This keeps an edit from changing them unnoticed.
         for path, sentences in {
                 "README.md": (
+                    "For a container, 100 percent means its configured CPU limit.",
+                    "8 high samples out of 12, zero incidents and CLEAR.",
                     "ended the same six minutes with four samples between 92 and 97 percent",
                     "The drop from 25 to 3 is a reset. Two pairs remain, 3 to 9 and 9 to 14, and they add up to 11.",
                     "has zeros in four minutes and a stopped collector in two", "`delta` is `null` when there is no usable",
@@ -100,8 +103,8 @@ class Documents(unittest.TestCase):
                 self.assertIn(sentence, read(path))
 
     def test_the_readme_counts_match_the_files(self):
-        self.assertEqual(len(json.loads(read("demo/scenarios.json"))), 18)
-        self.assertIn("\nEighteen scenarios run", read("README.md"))
+        self.assertEqual(len(json.loads(read("demo/scenarios.json"))), 20)
+        self.assertIn("\nTwenty scenarios run", read("README.md"))
         cases = json.loads(read("tests/oracle/acceptance-oracle-v1.0.json"))["cases"]
         self.assertIn("runs %d frozen acceptance cases" % len(cases), read("README.md"))
 
@@ -111,9 +114,9 @@ class Documents(unittest.TestCase):
             self.assertEqual(json.loads(path.read_text(encoding="utf-8")), inputs[path.stem])
 
     def test_the_version_is_the_same_everywhere(self):
-        self.assertEqual(observe.VERSION, "0.1.0")
-        self.assertIn("Version 0.1.0.", read("README.md"))
-        self.assertIn("version 0.1.0", read("docs/known-limitations.md"))
+        self.assertEqual(observe.VERSION, "0.2.0")
+        self.assertIn("Version 0.2.0.", read("README.md"))
+        self.assertIn("version 0.2.0", read("docs/known-limitations.md"))
 
     def test_the_documented_limits_match_the_code(self):
         table = dict(re.findall(r"^\| ([^|]+) \| (\d+) \|$", read("docs/assumptions.md"), re.M))

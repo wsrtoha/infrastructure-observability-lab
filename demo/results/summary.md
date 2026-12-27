@@ -10,10 +10,10 @@ The host used no CPU in any of its six samples. The container ended the window w
 
 Decision: PRESSURE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 6 | 5 | 1 | 1 | PRESSURE | 2 | 1 | 2 | 11 |
-| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 4 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 6 | 5 | 1 | 1 | PRESSURE | 2 | 1 | 2 | 11 | 4 | THROTTLED |
+| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 4 | 0 | n/a |
 
 ## Six measured zeros
 
@@ -23,9 +23,9 @@ Every sample arrived and every one is zero. The unchanged counter gives a known 
 
 Decision: CLEAR.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 0 | 0 | n/a |
 
 ## Two CPU readings are missing
 
@@ -35,9 +35,9 @@ The collector worked and the counter is complete, yet two CPU readings never arr
 
 Decision: INCOMPLETE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 4 | 0 | 0 | UNKNOWN | 5 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 4 | 0 | 0 | UNKNOWN | 5 | 0 | 0 | 0 | 0 | n/a |
 
 ## A stopped collector
 
@@ -47,9 +47,9 @@ The collector was down for two minutes. Both readings are missing there, so thre
 
 Decision: INCOMPLETE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 4 | 2 | 0 | UNKNOWN | 2 | 0 | 3 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 4 | 2 | 0 | UNKNOWN | 2 | 0 | 3 | 0 | 0 | n/a |
 
 ## The same outage after a dashboard filled the gaps
 
@@ -59,9 +59,9 @@ Somebody replaced the two missing CPU readings with zeros and carried the counte
 
 Decision: CLEAR.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 6 | 0 | 0 | IDLE | 5 | 0 | 0 | 0 | 0 | n/a |
 
 ## One counter reading is missing
 
@@ -71,21 +71,21 @@ CPU coverage is complete. One missing counter reading spoils the pair before it 
 
 Decision: INCOMPLETE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 6 | 0 | 0 | NORMAL | 3 | 0 | 2 | 3 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 6 | 0 | 0 | NORMAL | 3 | 0 | 2 | 3 | 0 | n/a |
 
 ## A counter that drops
 
 Scenario `counter-reset`: exit 1, PASS.
 
-The counter fell from 510 to 4. That pair adds nothing to the delta, and the report gives no cause.
+The drop from 510 to 4 adds nothing to the delta. The next pair rises from 4 to 9, so the last interval shows throttling.
 
-Decision: INCOMPLETE.
+Decision: THROTTLED.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 4 | 4 | 0 | 0 | NORMAL | 2 | 1 | 0 | 15 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 4 | 4 | 0 | 0 | NORMAL | 2 | 1 | 0 | 15 | 0 | THROTTLED |
 
 ## No usable pair of counter readings
 
@@ -95,9 +95,9 @@ Every pair has a missing side. The delta is unknown, which is not the same as ze
 
 Decision: INCOMPLETE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 0 | 0 | 3 | unknown |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 0 | 0 | 3 | unknown | 0 | n/a |
 
 ## Two high samples
 
@@ -107,9 +107,9 @@ Two minutes at 95 percent do not make an incident. It takes three in a row.
 
 Decision: CLEAR.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 6 | 6 | 0 | 0 | NORMAL | 5 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 6 | 6 | 0 | 0 | NORMAL | 5 | 0 | 0 | 0 | 2 | NO_INCREASE |
 
 ## Pressure at the end of the window
 
@@ -119,9 +119,9 @@ The last three samples are at or above 90 percent, the first of them at exactly 
 
 Decision: PRESSURE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 6 | 6 | 0 | 1 | PRESSURE | 5 | 0 | 0 | 31 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 6 | 6 | 0 | 1 | PRESSURE | 5 | 0 | 0 | 31 | 3 | THROTTLED |
 
 ## Pressure that ended
 
@@ -131,9 +131,9 @@ The container had one incident and then recovered. The incident stays in the cou
 
 Decision: CLEAR.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 6 | 6 | 0 | 1 | NORMAL | 5 | 0 | 0 | 13 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 6 | 6 | 0 | 1 | NORMAL | 5 | 0 | 0 | 13 | 3 | NO_INCREASE |
 
 ## Two incidents in one window
 
@@ -143,9 +143,9 @@ The first run lasts four minutes and ends. The second is still in progress.
 
 Decision: PRESSURE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 8 | 8 | 0 | 2 | PRESSURE | 7 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 8 | 8 | 0 | 2 | PRESSURE | 7 | 0 | 0 | 0 | 7 | NO_INCREASE |
 
 ## A missing reading breaks a run
 
@@ -155,9 +155,9 @@ Four high samples surround one missing reading. Nobody knows what happened in th
 
 Decision: INCOMPLETE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 6 | 5 | 0 | 0 | UNKNOWN | 5 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 6 | 5 | 0 | 0 | UNKNOWN | 5 | 0 | 0 | 0 | 4 | NO_INCREASE |
 
 ## Pressure after an outage
 
@@ -167,21 +167,21 @@ The outage leaves two minutes unknown. The final run is long enough without them
 
 Decision: PRESSURE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 6 | 4 | 2 | 1 | PRESSURE | 2 | 0 | 3 | 3 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 6 | 4 | 2 | 1 | PRESSURE | 2 | 0 | 3 | 3 | 3 | n/a |
 
 ## A large counter change alone
 
 Scenario `busy-counter`: exit 0, PASS.
 
-The counter rose by four billion while the CPU stayed low. A counter alone never raises an alarm here.
+The Linux disk counter rose by four billion. Disk operations say nothing about CPU throttling.
 
 Decision: CLEAR.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 3 | 0 | 0 | 4000000000 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 3 | 0 | 0 | 4000000000 | 0 | n/a |
 
 ## Four sources with four different findings
 
@@ -191,12 +191,12 @@ One source is under pressure, one lacks CPU readings, one had a counter reset an
 
 Decision: PRESSURE.
 
-| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta |
-|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | CONTAINER | 4 | 4 | 0 | 1 | PRESSURE | 3 | 0 | 0 | 6 |
-| C02 | CONTAINER | 4 | 2 | 0 | 0 | UNKNOWN | 3 | 0 | 0 | 0 |
-| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 2 | 1 | 0 | 1 |
-| L02 | LINUX | 4 | 4 | 0 | 0 | IDLE | 3 | 0 | 0 | 0 |
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 4 | 4 | 0 | 1 | PRESSURE | 3 | 0 | 0 | 6 | 3 | THROTTLED |
+| C02 | CONTAINER | 4 | 2 | 0 | 0 | UNKNOWN | 3 | 0 | 0 | 0 | 0 | NO_INCREASE |
+| L01 | LINUX | 4 | 4 | 0 | 0 | NORMAL | 2 | 1 | 0 | 1 | 0 | n/a |
+| L02 | LINUX | 4 | 4 | 0 | 0 | IDLE | 3 | 0 | 0 | 0 | 0 | n/a |
 
 ## A stopped collector that still reports
 
@@ -214,9 +214,33 @@ The document stops in the middle.
 
 Output: `{"error": "INVALID"}`
 
+## Eight high samples without an incident
+
+Scenario `interrupted-highs`: exit 0, PASS.
+
+Each dip to 89 breaks the run. Eight of twelve readings still reach 90 percent or more.
+
+Decision: CLEAR.
+
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L01 | LINUX | 12 | 12 | 0 | 0 | NORMAL | 11 | 0 | 0 | 0 | 8 | n/a |
+
+## Throttling at 60 percent of the CPU limit
+
+Scenario `throttled`: exit 1, PASS.
+
+Eleven intervals add 5000 synthetic events each. The last interval shows throttling even though CPU use stays at 60 percent.
+
+Decision: THROTTLED.
+
+| Source | Kind | Expected | Observed | Down | Incidents | State | Intervals | Resets | Gaps | Delta | High samples | Throttling |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | CONTAINER | 12 | 12 | 0 | 0 | NORMAL | 11 | 0 | 0 | 55000 | 0 | THROTTLED |
+
 ## Totals
 
-Scenarios: 18 PASS, 0 FAIL.
+Scenarios: 20 PASS, 0 FAIL.
 
 ## Limits
 
