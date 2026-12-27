@@ -1,0 +1,18 @@
+{"version": 1, "slots": 6, "sources": [
+ {"id": "L01", "kind": "LINUX", "samples": [
+  {"collector": "UP", "cpu": 0, "counter": 100},
+  {"collector": "UP", "cpu": 0, "counter": 100},
+  {"collector": "UP", "cpu": 0, "counter": 104},
+  {"collector": "UP", "cpu": 0, "counter": 104},
+  {"collector": "UP", "cpu": 0, "counter": 104},
+  {"collector": "UP", "cpu": 0, "counter": 104}
+ ]},
+ {"id": "C01", "kind": "CONTAINER", "samples": [
+  {"collector": "UP", "cpu": 40, "counter": 10},
+  {"collector": "DOWN", "cpu": null, "counter": null},
+  {"collector": "UP", "cpu": 92, "counter": 25},
+  {"collector": "UP", "cpu": 95, "counter": 3},
+  {"collector": "UP", "cpu": 97, "counter": 9},
+  {"collector": "UP", "cpu": 96, "counter": 14}
+ ]}
+]}

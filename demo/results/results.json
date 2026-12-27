@@ -1,0 +1,1263 @@
+[
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "quiet-host-busy-container",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 100,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 100,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 104,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 104,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 104,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 104,
+              "cpu": 0
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 10,
+              "cpu": 40
+            },
+            {
+              "collector": "DOWN",
+              "counter": null,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 25,
+              "cpu": 92
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 97
+            },
+            {
+              "collector": "UP",
+              "counter": 14,
+              "cpu": 96
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "PRESSURE",
+      "sources": [
+        {
+          "delta": 11,
+          "down": 1,
+          "expected": 6,
+          "gaps": 2,
+          "id": "C01",
+          "incidents": 1,
+          "intervals": 2,
+          "kind": "CONTAINER",
+          "observed": 5,
+          "resets": 1,
+          "state": "PRESSURE"
+        },
+        {
+          "delta": 4,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "LINUX",
+          "observed": 6,
+          "resets": 0,
+          "state": "IDLE"
+        }
+      ]
+    },
+    "title": "A quiet host and a busy container",
+    "why": "The host used no CPU in any of its six samples. The container ended the window with four high samples in a row. Its collector was down in the second minute, and its counter dropped once."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "all-zero",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "LINUX",
+          "observed": 6,
+          "resets": 0,
+          "state": "IDLE"
+        }
+      ]
+    },
+    "title": "Six measured zeros",
+    "why": "Every sample arrived and every one is zero. The unchanged counter gives a known delta of zero."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "cpu-missing",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    "title": "Two CPU readings are missing",
+    "why": "The collector worked and the counter is complete, yet two CPU readings never arrived. Four zeros do not make the host idle."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "collector-outage",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "DOWN",
+              "counter": null,
+              "cpu": null
+            },
+            {
+              "collector": "DOWN",
+              "counter": null,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 2,
+          "expected": 6,
+          "gaps": 3,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 2,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    "title": "A stopped collector",
+    "why": "The collector was down for two minutes. Both readings are missing there, so three pairs of counter samples cannot be compared."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "outage-filled-with-zeros",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 7,
+              "cpu": 0
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "LINUX",
+          "observed": 6,
+          "resets": 0,
+          "state": "IDLE"
+        }
+      ]
+    },
+    "title": "The same outage after a dashboard filled the gaps",
+    "why": "Somebody replaced the two missing CPU readings with zeros and carried the counter forward. The program cannot know that and reports an idle host."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "counter-gap",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 50,
+              "cpu": 12
+            },
+            {
+              "collector": "UP",
+              "counter": 52,
+              "cpu": 9
+            },
+            {
+              "collector": "UP",
+              "counter": null,
+              "cpu": 14
+            },
+            {
+              "collector": "UP",
+              "counter": 60,
+              "cpu": 11
+            },
+            {
+              "collector": "UP",
+              "counter": 61,
+              "cpu": 10
+            },
+            {
+              "collector": "UP",
+              "counter": 61,
+              "cpu": 13
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": 3,
+          "down": 0,
+          "expected": 6,
+          "gaps": 2,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 3,
+          "kind": "LINUX",
+          "observed": 6,
+          "resets": 0,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "One counter reading is missing",
+    "why": "CPU coverage is complete. One missing counter reading spoils the pair before it and the pair after it."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "counter-reset",
+    "input": {
+      "slots": 4,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 500,
+              "cpu": 12
+            },
+            {
+              "collector": "UP",
+              "counter": 510,
+              "cpu": 9
+            },
+            {
+              "collector": "UP",
+              "counter": 4,
+              "cpu": 14
+            },
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 11
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": 15,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 0,
+          "intervals": 2,
+          "kind": "CONTAINER",
+          "observed": 4,
+          "resets": 1,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "A counter that drops",
+    "why": "The counter fell from 510 to 4. That pair adds nothing to the delta, and the report gives no cause."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "unknown-delta",
+    "input": {
+      "slots": 4,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 8,
+              "cpu": 5
+            },
+            {
+              "collector": "UP",
+              "counter": null,
+              "cpu": 5
+            },
+            {
+              "collector": "UP",
+              "counter": 8,
+              "cpu": 5
+            },
+            {
+              "collector": "UP",
+              "counter": null,
+              "cpu": 5
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": null,
+          "down": 0,
+          "expected": 4,
+          "gaps": 3,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 0,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "No usable pair of counter readings",
+    "why": "Every pair has a missing side. The delta is unknown, which is not the same as zero."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "short-burst",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 20
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 30
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 20
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 20
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "CONTAINER",
+          "observed": 6,
+          "resets": 0,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "Two high samples",
+    "why": "Two minutes at 95 percent do not make an incident. It takes three in a row."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "pressure",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 20
+            },
+            {
+              "collector": "UP",
+              "counter": 2,
+              "cpu": 30
+            },
+            {
+              "collector": "UP",
+              "counter": 4,
+              "cpu": 25
+            },
+            {
+              "collector": "UP",
+              "counter": 8,
+              "cpu": 90
+            },
+            {
+              "collector": "UP",
+              "counter": 16,
+              "cpu": 93
+            },
+            {
+              "collector": "UP",
+              "counter": 32,
+              "cpu": 99
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "PRESSURE",
+      "sources": [
+        {
+          "delta": 31,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 1,
+          "intervals": 5,
+          "kind": "CONTAINER",
+          "observed": 6,
+          "resets": 0,
+          "state": "PRESSURE"
+        }
+      ]
+    },
+    "title": "Pressure at the end of the window",
+    "why": "The last three samples are at or above 90 percent, the first of them at exactly 90."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "recovery",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 20
+            },
+            {
+              "collector": "UP",
+              "counter": 5,
+              "cpu": 92
+            },
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 94
+            },
+            {
+              "collector": "UP",
+              "counter": 14,
+              "cpu": 96
+            },
+            {
+              "collector": "UP",
+              "counter": 14,
+              "cpu": 40
+            },
+            {
+              "collector": "UP",
+              "counter": 14,
+              "cpu": 25
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 13,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 1,
+          "intervals": 5,
+          "kind": "CONTAINER",
+          "observed": 6,
+          "resets": 0,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "Pressure that ended",
+    "why": "The container had one incident and then recovered. The incident stays in the count."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "two-incidents",
+    "input": {
+      "slots": 8,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 91
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 92
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 93
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 94
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 50
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 90
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 97
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "PRESSURE",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 8,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 2,
+          "intervals": 7,
+          "kind": "CONTAINER",
+          "observed": 8,
+          "resets": 0,
+          "state": "PRESSURE"
+        }
+      ]
+    },
+    "title": "Two incidents in one window",
+    "why": "The first run lasts four minutes and ends. The second is still in progress."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "gap-breaks-run",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 20
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "INCOMPLETE",
+      "sources": [
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 6,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 0,
+          "intervals": 5,
+          "kind": "CONTAINER",
+          "observed": 5,
+          "resets": 0,
+          "state": "UNKNOWN"
+        }
+      ]
+    },
+    "title": "A missing reading breaks a run",
+    "why": "Four high samples surround one missing reading. Nobody knows what happened in that minute, so there is no incident."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "pressure-after-outage",
+    "input": {
+      "slots": 6,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 2,
+              "cpu": 10
+            },
+            {
+              "collector": "DOWN",
+              "counter": null,
+              "cpu": null
+            },
+            {
+              "collector": "DOWN",
+              "counter": null,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 96
+            },
+            {
+              "collector": "UP",
+              "counter": 12,
+              "cpu": 97
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "PRESSURE",
+      "sources": [
+        {
+          "delta": 3,
+          "down": 2,
+          "expected": 6,
+          "gaps": 3,
+          "id": "L01",
+          "incidents": 1,
+          "intervals": 2,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "PRESSURE"
+        }
+      ]
+    },
+    "title": "Pressure after an outage",
+    "why": "The outage leaves two minutes unknown. The final run is long enough without them."
+  },
+  {
+    "check": "PASS",
+    "exit": 0,
+    "id": "busy-counter",
+    "input": {
+      "slots": 4,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 12
+            },
+            {
+              "collector": "UP",
+              "counter": 1000000000,
+              "cpu": 14
+            },
+            {
+              "collector": "UP",
+              "counter": 2500000000,
+              "cpu": 11
+            },
+            {
+              "collector": "UP",
+              "counter": 4000000000,
+              "cpu": 13
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "CLEAR",
+      "sources": [
+        {
+          "delta": 4000000000,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 3,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "NORMAL"
+        }
+      ]
+    },
+    "title": "A large counter change alone",
+    "why": "The counter rose by four billion while the CPU stayed low. A counter alone never raises an alarm here."
+  },
+  {
+    "check": "PASS",
+    "exit": 1,
+    "id": "mixed-sources",
+    "input": {
+      "slots": 4,
+      "sources": [
+        {
+          "id": "L02",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 5,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 5,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 5,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 5,
+              "cpu": 0
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 30
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": null
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 30
+            }
+          ]
+        },
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 9,
+              "cpu": 20
+            },
+            {
+              "collector": "UP",
+              "counter": 2,
+              "cpu": 21
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 22
+            },
+            {
+              "collector": "UP",
+              "counter": 3,
+              "cpu": 20
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "kind": "CONTAINER",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 0,
+              "cpu": 10
+            },
+            {
+              "collector": "UP",
+              "counter": 2,
+              "cpu": 94
+            },
+            {
+              "collector": "UP",
+              "counter": 4,
+              "cpu": 95
+            },
+            {
+              "collector": "UP",
+              "counter": 6,
+              "cpu": 96
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "decision": "PRESSURE",
+      "sources": [
+        {
+          "delta": 6,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "C01",
+          "incidents": 1,
+          "intervals": 3,
+          "kind": "CONTAINER",
+          "observed": 4,
+          "resets": 0,
+          "state": "PRESSURE"
+        },
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "C02",
+          "incidents": 0,
+          "intervals": 3,
+          "kind": "CONTAINER",
+          "observed": 2,
+          "resets": 0,
+          "state": "UNKNOWN"
+        },
+        {
+          "delta": 1,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "L01",
+          "incidents": 0,
+          "intervals": 2,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 1,
+          "state": "NORMAL"
+        },
+        {
+          "delta": 0,
+          "down": 0,
+          "expected": 4,
+          "gaps": 0,
+          "id": "L02",
+          "incidents": 0,
+          "intervals": 3,
+          "kind": "LINUX",
+          "observed": 4,
+          "resets": 0,
+          "state": "IDLE"
+        }
+      ]
+    },
+    "title": "Four sources with four different findings",
+    "why": "One source is under pressure, one lacks CPU readings, one had a counter reset and one is idle. Every row stays in the report."
+  },
+  {
+    "check": "PASS",
+    "exit": 2,
+    "id": "outage-with-reading",
+    "input": {
+      "slots": 4,
+      "sources": [
+        {
+          "id": "L01",
+          "kind": "LINUX",
+          "samples": [
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 0
+            },
+            {
+              "collector": "UP",
+              "counter": 1,
+              "cpu": 0
+            },
+            {
+              "collector": "DOWN",
+              "counter": 1,
+              "cpu": 0
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "output": {
+      "error": "INVALID"
+    },
+    "title": "A stopped collector that still reports",
+    "why": "The last sample is marked DOWN and holds two readings. The whole document is refused."
+  },
+  {
+    "check": "PASS",
+    "exit": 2,
+    "id": "malformed",
+    "input": "{\"version\": 1, \"slots\": 4,",
+    "output": {
+      "error": "INVALID"
+    },
+    "title": "Text that is not complete JSON",
+    "why": "The document stops in the middle."
+  }
+]

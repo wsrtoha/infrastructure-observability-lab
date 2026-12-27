@@ -1,0 +1,10 @@
+{"version": 1, "slots": 6, "sources": [
+ {"id": "L01", "kind": "LINUX", "samples": [
+  {"collector": "UP", "cpu": 0, "counter": 7},
+  {"collector": "UP", "cpu": 0, "counter": 7},
+  {"collector": "DOWN", "cpu": null, "counter": null},
+  {"collector": "DOWN", "cpu": null, "counter": null},
+  {"collector": "UP", "cpu": 0, "counter": 7},
+  {"collector": "UP", "cpu": 0, "counter": 7}
+ ]}
+]}

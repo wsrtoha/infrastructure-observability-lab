@@ -1,0 +1,10 @@
+{"version": 1, "slots": 6, "sources": [
+ {"id": "C01", "kind": "CONTAINER", "samples": [
+  {"collector": "UP", "cpu": 20, "counter": 1},
+  {"collector": "UP", "cpu": 92, "counter": 5},
+  {"collector": "UP", "cpu": 94, "counter": 9},
+  {"collector": "UP", "cpu": 96, "counter": 14},
+  {"collector": "UP", "cpu": 40, "counter": 14},
+  {"collector": "UP", "cpu": 25, "counter": 14}
+ ]}
+]}

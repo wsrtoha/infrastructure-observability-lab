@@ -1,0 +1,11 @@
+flowchart LR
+    input["one window as JSON"] --> parse["parse: strict JSON, 16384 bytes"]
+    parse --> validate["validate: fields, ids and sample counts"]
+    validate --> cpu["cpu: runs at or above 90 and missing readings"]
+    validate --> counter["counter: intervals, resets and gaps"]
+    cpu --> row["row: evidence for one source"]
+    counter --> row
+    row --> decision["decision: PRESSURE, INCOMPLETE or CLEAR"]
+    decision --> person["report for a reader"]
+    parse -->|refused| invalid["INVALID, exit 2"]
+    validate -->|refused| invalid
